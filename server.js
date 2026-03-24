@@ -5,7 +5,13 @@ require('dotenv').config();
 
 const app = express();
 
-app.use(cors({ origin: '*' }));
+app.use(cors({
+  origin: [
+    'http://localhost:3000',
+    'https://vashanth-22.github.io',
+  ],
+  credentials: true,
+}));
 app.use(express.json());
 
 mongoose.connect(process.env.MONGODB_URI)

@@ -15,6 +15,12 @@ router.get('/', async (req, res) => {
     if (trending)   filter.is_trending = true;
     if (new_launch) filter.is_new_launch = true;
     if (search)     filter.name = { $regex: search, $options: 'i' };
+    const { min_price, max_price } = req.query;
+    if (min_price || max_price) {
+      filter.price = {};
+      if (min_price) filter.price.$gte = Number(min_price);
+      if (max_price) filter.price.$lte = Number(max_price);
+    }
     const products = await Product.find(filter);
     res.json({ success: true, message: 'Products fetched successfully', data: products, meta: { total: products.length } });
   } catch (e) { res.status(500).json({ success: false, message: e.message }); }
