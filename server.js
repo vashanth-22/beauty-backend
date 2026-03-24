@@ -8,7 +8,8 @@ const app = express();
 app.use(cors({
   origin: [
     'http://localhost:3000',
-    'https://vashanth-22.github.io',
+    'https://beauty-app-f433.vercel.app',
+    /\.vercel\.app$/,
   ],
   credentials: true,
 }));
