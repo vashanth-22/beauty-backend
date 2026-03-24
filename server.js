@@ -19,6 +19,7 @@ app.use('/api/cart',       require('./routes/cart'));
 app.use('/api/orders',     require('./routes/orders'));
 app.use('/api/checkout',   require('./routes/checkout'));
 app.use('/api/hero',       require('./routes/hero'));
+app.use('/api/seed',       require('./routes/seed'));
 
 app.get('/', (req, res) => res.json({ message: '🌸 Beauty API is running' }));
 
