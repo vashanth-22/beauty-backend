@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: beauty-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGODB_URI
+        value: mongodb+srv://vashanthtup_db_user:Ksbn2278@beauty.vhj0ctn.mongodb.net/beauty_ecommerce?appName=beauty
+      - key: JWT_SECRET
+        value: lumiere_beauty_secret_2026
+      - key: PORT
+        value: 5000

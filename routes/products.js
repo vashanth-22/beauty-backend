@@ -1,0 +1,23 @@
+const router = require('express').Router();
+const Product = require('../models/Product');
+
+router.get('/', async (req, res) => {
+  try {
+    const { category, featured, trending, new_launch, search, id } = req.query;
+    if (id) {
+      const product = await Product.findById(id);
+      if (!product) return res.status(404).json({ success: false, message: 'Product not found' });
+      return res.json({ success: true, data: product });
+    }
+    const filter = { is_active: true };
+    if (category)   filter.category_slug = category;
+    if (featured)   filter.is_featured = true;
+    if (trending)   filter.is_trending = true;
+    if (new_launch) filter.is_new_launch = true;
+    if (search)     filter.name = { $regex: search, $options: 'i' };
+    const products = await Product.find(filter);
+    res.json({ success: true, message: 'Products fetched successfully', data: products, meta: { total: products.length } });
+  } catch (e) { res.status(500).json({ success: false, message: e.message }); }
+});
+
+module.exports = router;

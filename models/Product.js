@@ -1,0 +1,25 @@
+const mongoose = require('mongoose');
+const schema = new mongoose.Schema({
+  name:                String,
+  slug:                String,
+  description:         String,
+  short_description:   String,
+  price:               Number,
+  discount_percentage: { type: Number, default: 0 },
+  category_id:         String,
+  brand:               String,
+  sku:                 String,
+  image_url:           String,
+  image_gallery:       [String],
+  stock_quantity:      { type: Number, default: 0 },
+  benefits:            [String],
+  rating:              { type: Number, default: 0 },
+  review_count:        { type: Number, default: 0 },
+  is_featured:         { type: Boolean, default: false },
+  is_trending:         { type: Boolean, default: false },
+  is_new_launch:       { type: Boolean, default: false },
+  is_active:           { type: Boolean, default: true },
+  category_name:       String,
+  category_slug:       String,
+}, { timestamps: true });
+module.exports = mongoose.model('Product', schema);
