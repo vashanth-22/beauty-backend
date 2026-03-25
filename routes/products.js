@@ -21,7 +21,15 @@ router.get('/', async (req, res) => {
       if (min_price) filter.price.$gte = Number(min_price);
       if (max_price) filter.price.$lte = Number(max_price);
     }
-    const products = await Product.find(filter);
+    const { sort } = req.query;
+    let sortObj = { createdAt: -1 };
+    if (sort === 'price_low')  sortObj = { price: 1 };
+    if (sort === 'price_high') sortObj = { price: -1 };
+    if (sort === 'rating')     sortObj = { rating: -1 };
+    if (sort === 'popular')    sortObj = { review_count: -1 };
+    if (sort === 'name')       sortObj = { name: 1 };
+
+    const products = await Product.find(filter).sort(sortObj);
     res.json({ success: true, message: 'Products fetched successfully', data: products, meta: { total: products.length } });
   } catch (e) { res.status(500).json({ success: false, message: e.message }); }
 });
